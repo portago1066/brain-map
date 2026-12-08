@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Scene Brain Map</title>
+<meta name="claude:search" content="An animated neuroscience map of attention, reward and attachment in a social setting, shown on a side-view brain diagram. Readers choose a general model, a profile version or two worked real-life scenarios, then watch each stage light up brain regions with an explanation on the figure and a pause. Includes a stage-by-stage legend, a section on what the map cannot show, accuracy notes and an animator spec. Similar to a medical explainer or textbook figure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, quiet, precise — a medical-atlas plate, not a pop-science poster.
+   IDEA: an atlas figure with numbered callouts, run as a slowed-down recording, in two versions.
+   PICTURE: sagittal brain schematic; regions glow on cue, pathways draw themselves.
+   COLOUR and TYPE: white plate / deep slate at night; seven region hues only; IBM Plex Sans + Plex Serif titles.
+   LAYOUT: version switch, figure first and large, stage card beside it (stacked on phones), then legend, spec, depth, evidence notes. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161c);--ink:light-dark(#14202b,#e4ebf1);--mute:light-dark(#5a6874,#97a6b3);--line:light-dark(#dbe2e8,#26323d);--plate:light-dark(#f4f7f9,#16202a);--tissue:light-dark(#e9eef2,#1e2a35);--tissue2:light-dark(#d5dee5,#2a3845);
+--sc:#7a5ce0;--rw:#e2702b;--hc:#1f9a8a;--am:#d2385a;--ac:#c99512;--pf:#2f6fd6;--in:#9a6a3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.sw{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+button{font:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:12px}.top p{max-width:72ch;margin:10px 0 0}
+.chooser{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0 18px}
+.chooser button{display:block;text-align:left;padding:12px 14px;border-radius:10px;background:var(--plate);border:1px solid var(--line)}
+.chooser small{display:block;font-size:13px;color:var(--mute)}.chooser b{display:block;font-weight:600;margin:2px 0}.chooser span{display:block;font-size:14px;line-height:1.4;color:var(--mute)}
+.chooser button[aria-pressed=true]{background:var(--bg);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.who{display:inline-block;align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--ink);color:var(--bg);margin-bottom:4px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 28px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.howto li b{display:block}
+@media(max-width:600px){.chooser{grid-template-columns:repeat(2,minmax(0,1fr))}.chooser span{display:none}}
+details.more{border-top:1px solid var(--line);padding:6px 0}details.more>summary{cursor:pointer;font:500 clamp(20px,2.4vw,26px)/1.2 "IBM Plex Serif",serif;padding:14px 0;list-style-position:outside}
+details.more[open]>summary{margin-bottom:12px}
+.mnote{border-left:3px solid var(--am);padding:4px 0 4px 14px;font-size:15px}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.fig{position:relative;background:var(--plate);border-radius:14px;aspect-ratio:800/680}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figwrap{position:relative;container-type:inline-size}
+.ov{position:absolute;left:14px;right:14px;top:14px;background:color-mix(in srgb,var(--bg) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:0 4px 18px rgb(0 0 0/.08)}
+.ovh{font:600 13px/1.3 "IBM Plex Sans";color:var(--mute)}
+.ovt{font:400 14.5px/1.45 "IBM Plex Sans",sans-serif;margin-top:5px}
+.ovp{height:3px;background:var(--line);border-radius:2px;margin-top:9px;overflow:hidden}.ovp i{display:block;height:100%;width:0;background:var(--ink)}
+.ov.fade{animation:ovin .7s ease-out}@keyframes ovin{from{opacity:0;transform:translateY(6px)}}
+@container (max-width:600px){.ov{position:static;margin-top:8px;box-shadow:none}}
+.card{background:var(--plate);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.num{font:600 13px/1.3 "IBM Plex Sans";color:var(--mute)}
+.card h3{font:500 24px/1.15 "IBM Plex Serif",serif;margin:0}
+.card ul{margin:0;padding-left:0;list-style:none;display:grid;gap:10px}
+.card li{font-size:15px;line-height:1.45}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);margin-top:2px}
+.tag.s{border-color:#1f9a8a;color:light-dark(#137366,#5fd0c0)}.tag.p{border-color:#c99512;color:light-dark(#8a6608,#e8c062)}.tag.i{border-color:#d2385a;color:light-dark(#a8233f,#f08aa0)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ctl .steps{display:flex;gap:6px;flex-wrap:wrap}
+.ctl .steps button{min-width:44px;padding:0}.ctl .steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{position:relative;height:78px;margin-top:14px;cursor:pointer}
+.wins{position:absolute;left:0;right:0;top:0;height:38px}
+.win{position:absolute;height:4px;border-radius:2px}
+.off{position:absolute;top:0;height:46px;background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 6px);border-radius:4px}
+.track{position:absolute;left:0;right:0;top:40px;height:4px;border-radius:2px;background:var(--line)}
+.head{position:absolute;top:0;width:2px;height:50px;background:var(--ink);transform:translateX(-1px)}
+.ticks{position:absolute;left:0;right:0;top:54px;height:20px;font-size:13px;color:var(--mute)}
+.ticks span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.rg{transition:opacity .7s,filter .7s}.rg.dim{opacity:.18}.rg.half{opacity:.5}
+.pw.inh{stroke-dasharray:7 5}.rg.on{filter:drop-shadow(0 0 7px currentColor)}
+.pw{fill:none;stroke-width:3;stroke-linecap:round}
+.lab{font:500 13px "IBM Plex Sans";fill:var(--ink)}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.lab{font-size:15px}.ticks .minor{visibility:hidden}}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Attention, reward and attachment in a social setting</h1>
+<p class="mute">An animated map of what happens in the brain when someone notices a person who draws her attention. It starts with what any brain does, then adds a profile pattern, then walks through two example evenings.</p>
+<ul class="howto">
+<li><b>1. Pick a version</b>Start with the general model, then work down the list.</li>
+<li><b>2. Watch or step through</b>Each stage lights up the regions involved, explains them on the figure, then pauses. Use ‹ › or the numbers to move.</li>
+<li><b>3. Check the tags</b><span class="tag s">Supported</span> <span class="tag p">Simplified</span> <span class="tag i">Interpretive</span> show how firm each claim is.</li>
+</ul>
+<div class="chooser" role="group" aria-label="Choose a version">
+<button data-m="general" aria-pressed="true"><small>Start here</small><b>General model</b><span>What any brain does when it notices someone new in a room.</span></button>
+<button data-m="profile" aria-pressed="false"><small>A pattern</small><b>Profile version</b><span>The same sequence with limerence, avoidant attachment and abandonment sensitivity added.</span></button>
+<button data-m="waiting" aria-pressed="false"><small>Example</small><b>Example A: waiting</b><span>Two evenings watching an entrance: one night he comes, the next he doesn’t.</span></button>
+<button data-m="banquet" aria-pressed="false"><small>Example</small><b>Example B: the no-show</b><span>Weeks of preparation, a no-show, a man at their table, and the trance at the end.</span></button>
+</div>
+<p class="mnote" id="mnote" hidden>This version adds three traits: a limerent disposition, a dismissive-avoidant attachment pattern and abandonment sensitivity. It also adds a stage for anticipation before the event and one for a later direct conversation. The traits are an observer’s reads, not diagnoses. Every addition is tagged the same way as the general model.</p>
+</div></header>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<div class="stage">
+  <div>
+    <div class="figwrap"><div class="fig"><svg id="brain" viewBox="0 -130 800 680" role="img" aria-label="Side view of the brain, front facing left, with seven colored regions and pathways between them"></svg></div>
+    <div class="ov" id="ov" aria-live="polite"><div class="ovh" id="ovh"></div><div class="ovt" id="ovt"></div><div class="ovp"><i id="ovb"></i></div></div></div>
+    <div class="bar" id="bar"><div class="wins" id="wins"></div><div class="track"></div><div class="head" id="head"></div><div class="ticks" id="ticks"></div></div>
+    <div class="ctl">
+      <button id="play">Pause</button><button id="prev" aria-label="Previous stage">‹</button><button id="next" aria-label="Next stage">›</button><button id="restart">Restart</button>
+      <span class="steps" id="stepBtns"></span>
+      <span class="clock" id="clock">0.00 s</span>
+    </div>
+  </div>
+  <aside class="card" id="card" aria-live="polite"></aside>
+</div>
+<p class="mute" style="font-size:13px;margin-top:14px">Side view of the brain's midline, front facing left. The anterior cingulate, VTA and superior colliculus sit on the midline and are drawn where they actually are. The nucleus accumbens, amygdala and hippocampus lie deeper, off to the side, so they are projected onto the same plane. Regions are drawn larger than they really are so you can see them. The insula is on the outer surface, so it is drawn with a dashed outline. The time windows are approximate, based on typical lab results. In the profile version, the hatched ends of the timeline stand for time before the event and time afterward, and are not to scale.</p>
+</div></section>
+
+<style>
+.legend{display:grid;gap:0;border-top:1px solid var(--line)}
+.lg{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.lg .n{font:500 30px/1 "IBM Plex Serif",serif}
+.lg h4{margin:0 0 4px;font-size:17px;font-weight:600}.lg p{margin:0 0 6px;font-size:15px}
+.lg ul{margin:0;padding-left:0;list-style:none;display:grid;gap:10px;font-size:15px}
+@media(max-width:700px){.lg{grid-template-columns:40px minmax(0,1fr)}.lg>div:last-child{grid-column:2}}
+</style>
+<section class="band"><div class="wrap">
+<h2 id="lgh">Step-by-step legend</h2>
+<div class="legend" id="legend"></div>
+</div></section>
+
+<style>
+.spec{background:var(--plate);border-radius:14px;padding:22px;font-size:15px}
+.spec ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.notes{columns:2 340px;column-gap:40px;font-size:15px}.notes p{margin:0 0 14px;break-inside:avoid}
+</style>
+
+
+<style>
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.dd article{background:var(--plate);border-radius:14px;padding:24px}
+.dd h3{font:500 22px/1.15 "IBM Plex Serif",serif;margin:0 0 10px}
+.dd p,.dd li{font-size:15px}.dd ul{padding-left:18px;margin:8px 0 12px}
+.dd table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.dd th{text-align:left;font-weight:600;border-bottom:2px solid var(--line);padding:6px 8px 6px 0;vertical-align:bottom}
+.dd td{border-bottom:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:top}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.dd{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+
+
+
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>What this map cannot show</h2>
+<div class="notes">
+<p><b>The content of a mental state.</b> A trance, a glance, a stare or a fidget looks the same from outside whether the person is daydreaming about someone, worrying, bored or exhausted. The map shows which systems are probably involved, not what the person is thinking.</p>
+<p><b>Intent or honesty.</b> Brain activity in a natural setting cannot separate a deliberate cover from a sincere answer, or concealment from lack of insight.</p>
+<p><b>Behavior.</b> Attraction, limerence and absorption are internal states. Whether anyone acts on them depends on decisions, values, fear, opportunity and circumstances, none of which this map contains. Limerence often stays in fantasy, and many of the experiences Tennov collected were never acted on. It also does not rule action out. The map neither predicts nor confirms that any line was crossed.</p>
+<p><b>Where someone was.</b> Questions of fact, such as where someone was on a given night or who they were with, are answered by facts. Neuroscience cannot fill in a gap in the timeline.</p>
+<p><b>The observer.</b> Watching someone closely over time trains attention toward the signs you are watching for, and memory keeps the strongest episodes. Observations can still be accurate. It means repeated, specific episodes count for more than any single moment.</p>
+</div>
+</div></section>
+<section class="band" style="padding-top:0;padding-bottom:0"><div class="wrap"><details class="more"><summary>Background: the anterior cingulate, and what body activation is</summary>
+
+<div class="dd">
+<article>
+<h3>Step 3: the anterior cingulate and the partner signal</h3>
+<p>The anterior cingulate (ACC) curves around the front of the corpus callosum. It works as a comparator: it keeps checking what is happening against what was expected and raises a flag when the two differ. Its upper (dorsal) part handles conflict, errors and social evaluation, such as noticing that you are being watched, left out or judged. Its lower (pregenual) part connects those flags to emotion and to the body. It is wired to the anterior insula, which feels the body’s state, and it projects to the ventral striatum, where the nucleus accumbens sits. <span class="tag s">Supported</span></p>
+<p>A close partner is one of the brain’s main sources of reward. A partner’s attention and approval activate the ventral striatum. Holding a spouse’s hand measurably reduces the brain’s threat response, and the effect is stronger in better relationships. This is the basis of social baseline theory: the brain treats a trusted partner nearby as a resource that lowers the cost of everything else. <span class="tag s">Supported</span></p>
+<p>Dopamine neurons signal the <i>difference</i> between the reward expected and the reward received, not the reward itself. So what drives the reward system is how the husband’s response compares with what she expected, not the response itself. Applied to the scene, assuming a secure attachment: <span class="tag i">Interpretive</span></p>
+<div class="scroll"><table style="min-width:560px"><thead><tr><th>Husband in that moment</th><th>Compared with what she expected</th><th>Reward-system signal</th><th>Likely effect</th></tr></thead><tbody>
+<tr><td>Turns toward her, engaged</td><td>As expected or better</td><td>Steady, or a small positive signal</td><td>Home relationship stays rewarding, and the pull of novelty fades within seconds</td></tr>
+<tr><td>Neutral, nothing changes</td><td>As expected</td><td>No prediction error</td><td>The pull of novelty fades on its normal schedule</td></tr>
+<tr><td>Distracted, turned away, on his phone</td><td>Less than expected</td><td>A brief dip, and the ACC flags a mismatch</td><td>The most salient social signal in the room holds her attention longer</td></tr>
+<tr><td>Notices her glance and comments on it</td><td>Unexpected scrutiny</td><td>ACC and amygdala activity rises, and so does body activation</td><td>Self-monitoring increases, which leads into step 5</td></tr>
+</tbody></table></div>
+<p class="mute">The direction of each row follows from established reward and social-evaluation findings. How strong each effect is in a real couple has not been measured, and it varies with attachment style, the relationship’s history, mood, alcohol and fatigue. In the profile version, the first row may not hold: for an avoidant pattern, the partner turning toward her can register as pressure rather than reward. The same loop runs in his brain in response to her attention.</p>
+</article>
+<article>
+<h3>Step 5: what rising body activation is, and why she fidgets</h3>
+<p><b>What body activation means.</b> Body activation is the body’s general state of readiness, not a particular emotion. It has nothing to do with sexual feelings. A small brainstem nucleus, the locus coeruleus, releases norepinephrine throughout the brain. At the same time, the sympathetic nervous system speeds the heart, raises skin conductance, tightens muscles and quickens breathing. The body produces the same pattern for excitement, nerves, embarrassment, interest, caffeine or a crowded room. The brain decides what the feeling is from context. <span class="tag s">Supported</span></p>
+<p><b>What the insula adds.</b> The insula compares the body state it predicted with the one it is actually getting. A gap is felt as restlessness, warmth, a tight chest or “buzzing.” <span class="tag s">Supported</span></p>
+<p><b>Why she fidgets.</b> Three overlapping reasons: <span class="tag s">Supported</span></p>
+<ul><li><b>Discharge.</b> Norepinephrine primes the motor system to act. When no action has been chosen, some of that readiness comes out as small movements.</li>
+<li><b>Self-soothing.</b> Touching the face, hair, a ring or a glass lowers body activation measurably. People do it more under stress.</li>
+<li><b>Divided control.</b> Holding back one response while doing something else uses up prefrontal control, and fine control of the hands slips first. Fidgeting rises with mental load as well as with emotion.</li></ul>
+<p><b>What her brain and body want.</b> To get back to baseline and resolve the uncertainty. There are three ways out: <b>approach</b> (look again, find out more, engage), <b>withdraw</b> (look away, turn to her husband, change the subject) or <b>regulate in place</b> (fidget, sip a drink, touch her partner, talk). The prefrontal cortex chooses among them based on her goals. Fidgeting is the regulate-in-place option. It shows that body activation has outrun action, not which direction it points. Reaching for her husband’s arm would serve the same purpose. <span class="tag i">Interpretive</span></p>
+</article>
+</div>
+</details></div></section>
+<section class="band" style="padding-top:0;padding-bottom:0"><div class="wrap"><details class="more"><summary>How sure is each claim? Accuracy notes</summary>
+
+<div class="notes">
+<p><span class="tag s">Supported</span> means the region's role is well established in human or primate research. <span class="tag p">Simplified</span> means the general idea is right but your description has been tightened or the order corrected. <span class="tag i">Interpretive</span> means this is a psychological model laid over the anatomy. Brain imaging cannot see it directly.</p>
+<p><b>Order of the reward step.</b> The VTA releases dopamine <i>into</i> the nucleus accumbens. The accumbens does not detect something first and then trigger the VTA. The animation puts the VTA first for that reason.</p>
+<p><b>What the dopamine signal means.</b> These neurons fire quick bursts at anything new or unexpected, such as a door slamming or a stranger's face. The burst signals "worth attention." It does not mean attraction, desire or intent, and the same activity would follow a table of anyone unfamiliar.</p>
+<p><b>The amygdala is not quiet.</b> It responds strongly to faces and to anything personally relevant, positive or negative. Calling it a relevance tagger is more accurate than calling it a threat detector that stayed silent.</p>
+<p><b>Two "tracks."</b> Nothing in neuroscience shows the prefrontal cortex running two separate, sealed working models. What is established is that the prefrontal cortex holds goals and holds back some responses, and that the inside of the frontal lobe (medial prefrontal cortex) is involved in thinking about yourself and how others see you. The spark-track and home-track idea is a psychological framework and is labeled that way here.</p>
+<p><b>Where fidgeting comes from.</b> The insula registers internal body signals, such as heartbeat and tension, and makes them felt. Visible fidgeting is produced by the motor system (motor cortex and basal ganglia), and changes like a faster pulse come from the hypothalamus and brainstem. Fidgeting is a weak and nonspecific signal. It goes up with social awkwardness, caffeine, crowds or a cold room, and studies consistently find that people who watch for nervous behavior detect concealment barely better than chance.</p>
+<p><b>Timing.</b> Stages 1 to 3 really do happen within about a second. Stages 4 and 5 last as long as the situation does, so the 4-second window compresses them. A neutral question and its answer usually come much later than 4 seconds after someone walks in.</p>
+<p><b>The profile version.</b> Limerence is a descriptive concept from Tennov's 1979 interview research, not a diagnosis. Dismissive-avoidant attachment comes from adult attachment research and is measured by questionnaire or interview. "Borderline traits" is a clinical term, and only a clinician who has assessed her can apply it. The mechanisms in the profile stages are sourced. The fact that they apply to this particular person is the husband's read, and that part is tagged interpretive throughout.</p>
+</div>
+</details></div></section>
+<section class="band"><div class="wrap"><details class="more"><summary>For an illustrator or animator: frame-by-frame description</summary>
+
+<div class="spec">
+<p style="margin-top:0"><b>Canvas:</b> 16:11 plate. Side view of the left side of the brain with the midline exposed and the front facing left. Show the cerebrum, corpus callosum, brainstem and cerebellum in two neutral greys. An eye icon at the far left sends visual input. A timeline bar under the plate runs from 0 to 4 s, with one colored window per stage. In the profile version, add hatched "before" and "later" segments at either end. <b>Region colors:</b> superior colliculus violet; nucleus accumbens and VTA orange (one reward circuit); hippocampus teal; amygdala crimson; anterior cingulate ochre; prefrontal cortex blue; insula brown, dashed because it sits on the outer surface.</p>
+<ol id="specList"></ol>
+<p style="margin-bottom:0"><b>Motion rules:</b> Active regions fade to full color and glow. Inactive regions drop to 18% opacity. Each pathway draws itself in the color of its source region over about 0.4 s. A stage's callout number stays pinned next to its main region. A playhead moves along the timeline. Event-triggered stages start with a small speech-bubble icon to mark the outside event, not a fixed moment in time.</p>
+</div>
+</details></div></section>
+
+<script>
+{
+const R={
+ pf:{n:'Prefrontal cortex',c:'--pf',d:'M120 250 C110 175 165 120 245 112 C270 140 268 200 250 250 C230 290 175 305 140 300 C125 290 121 270 120 250Z',lx:150,ly:205},
+ ac:{n:'Anterior cingulate',c:'--ac',d:'M262 238 C270 190 320 170 380 172 C395 180 392 196 380 200 C330 200 295 215 285 245 C278 258 262 256 262 238Z',lx:300,ly:166},
+ in:{n:'Insula (lateral)',c:'--in',d:'M300 262 C330 248 380 250 400 266 C402 290 370 300 330 296 C306 292 296 276 300 262Z',lx:318,ly:282,dash:1},
+ na:{n:'Nucleus accumbens',c:'--rw',d:'M268 318 m-20 0 a20 15 0 1 0 40 0 a20 15 0 1 0 -40 0',lx:206,ly:350},
+ vt:{n:'VTA',c:'--rw',d:'M452 372 m-14 0 a14 11 0 1 0 28 0 a14 11 0 1 0 -28 0',lx:470,ly:404},
+ am:{n:'Amygdala',c:'--am',d:'M352 352 m-17 0 a17 15 0 1 0 34 0 a17 15 0 1 0 -34 0',lx:305,ly:392},
+ hc:{n:'Hippocampus',c:'--hc',d:'M370 344 C400 328 450 326 490 338 C505 345 500 360 488 360 C450 352 410 356 382 368 C366 372 360 352 370 344Z',lx:450,ly:322},
+ sc:{n:'Superior colliculus',c:'--sc',d:'M512 306 m-15 0 a15 12 0 1 0 30 0 a15 12 0 1 0 -30 0',lx:532,ly:290}
+};
+const cen={pf:[190,215],ac:[330,200],in:[350,274],na:[268,318],vt:[452,372],am:[352,352],hc:[435,345],sc:[512,306],eye:[52,238]};
+
+const GEN={name:'General model',t0:0,t1:4,first:1,offs:[],ticks:[[0,'0 s'],[1,'1 s'],[2,'2 s'],[3,'3 s'],[4,'4 s']],S:[
+ {t:'Room entry and first scan',w:[0,.15],r:['sc','am'],p:[['eye','sc'],['sc','am']],
+  b:[['Superior colliculus','Steers the eyes to sudden or unfamiliar features of the room in about 50–100 ms, before anything is consciously recognized.','s'],
+     ['Salience flag','A fast path from the eye through the superior colliculus to the amygdala (by way of the thalamus) marks unfamiliar faces as worth a second look. A conscious "who is that" follows at about 170 ms.','s']],
+  a:'The eyes go to the new group before she has decided to look.',
+  x:'As soon as she steps in, the image of the room reaches her eyes, and part of that signal goes straight to the superior colliculus in the midbrain. Within about a tenth of a second, it turns her eyes and attention toward whatever stands out: movement, faces, a group that doesn’t match the rest of the room. At the same time, a fast, rough version of the image reaches the amygdala. All of this happens before she has consciously recognized who is at the table.'},
+ {t:'Novelty and dopamine',w:[.1,.6],r:['vt','na','hc'],p:[['sc','vt'],['vt','na'],['hc','vt']],
+  b:[['VTA → nucleus accumbens','Dopamine neurons fire a quick burst at anything new, releasing dopamine into the accumbens. People feel this as a pull of attention, a sense of "notice this."','s'],
+     ['Hippocampus','Checks the scene against stored memories and signals "this is new." That novelty signal feeds back to the VTA and keeps the dopamine response going.','s'],
+     ['"Templates" from past unresolved encounters','The hippocampus does bring up related memories. That it pulls up specific highly charged templates is a hypothesis.','i']],
+  a:'Newness itself gets a brief reward signal: a pull of attention, which is not the same as wanting.',
+  x:'Once the group registers as unfamiliar, dopamine neurons in the VTA fire a short burst and release dopamine into the nucleus accumbens. The brain responds this way to anything new or unexpected. It sharpens attention and makes the thing feel worth looking at again. Meanwhile, the hippocampus checks the scene against stored memories. When it finds no close match, it signals “new,” and that signal keeps the dopamine response going for a few hundred milliseconds.'},
+ {t:'Relevance, monitoring and the partner signal',w:[.2,1.5],r:['am','ac','vt','na'],p:[['am','ac'],['hc','am'],['ac','na']],
+  b:[['Amygdala','Marks the group as personally relevant. Here it is not raising a threat alarm. It responds to positive as well as negative stimuli.','p'],
+     ['Anterior cingulate','Works with the anterior insula as the brain’s salience network. The upper (dorsal) part flags mismatches between what was expected and what is happening, including social ones like being ignored or watched. The lower (pregenual) part ties those signals to emotion and to changes in heart rate and other body responses.','s'],
+     ['Partner as a reward signal','Attention and approval from a close partner activate the same ventral striatum reward circuit as other rewards. Having a trusted partner nearby also measurably lowers threat and effort responses.','s'],
+     ['Expected vs. received','Dopamine tracks the gap between the reward expected and the reward received. More warmth than expected gives a small positive signal, and less gives a brief dip. The ACC, which projects to the ventral striatum, helps register that gap.','s'],
+     ['Applied to this scene','That the husband’s attention in the moment changes how strongly the new group holds her attention follows from these mechanisms, but no one has tested it in this situation.','i']],
+  a:'The brain tags the group as "matters to me" and keeps a background check on the people she came with.',
+  x:'Next, the amygdala marks the group as relevant to her. This isn’t a threat alarm: the amygdala responds to faces and to anything personally meaningful, pleasant or not. In the background, the anterior cingulate keeps watching for inner conflict and for how others might be seeing her. The anterior cingulate also sends signals to the reward system. That puts it in a position to register how her husband’s attention in the moment compares with what she expected from him. If he turns toward her, the home relationship keeps delivering its usual reward and the pull of novelty fades quickly. If he is distracted, the small shortfall registers as a dip, and the most salient social signal in the room holds her attention a little longer. Those mechanisms are established. How they play out in a particular couple in a particular room has not been measured. See the in-depth section below.'},
+ {t:'Presentation and compartmentalization',w:[.5,3],r:['pf','ac'],p:[['ac','pf'],['na','pf']],
+  b:[['Self-presentation adjustments','Small automatic changes to posture and orientation when people are being watched are well documented. The motor and premotor systems carry them out, partly under prefrontal control.','s'],
+     ['Prefrontal control','Keeps the current goals active and holds back off-goal responses. The inside of the frontal lobe tracks "how I come across."','s'],
+     ['Two parallel models (spark / home)','A psychological framework, not something anyone has seen in the brain. No one has shown separate sealed models.','i']],
+  a:'Posture adjusts on its own; prefrontal control keeps behavior lined up with the evening’s actual goals.',
+  x:'Over the next second or two, small shifts in posture, facing and expression happen mostly without deliberate thought, as they do whenever people know they may be watched. The prefrontal cortex keeps her current goals in mind and keeps her behavior in line with them, holding back responses that don’t fit. Your framework describes this as two tracks running side by side, with only the home track allowed to drive speech and action. That is a psychological model of the experience. Brain research shows goals being held and responses being suppressed, but not two separate, sealed models.'},
+ {t:'Leakage and the spoken reply',w:[2.5,4],ev:1,r:['in','pf'],p:[['in','pf'],['pf','eye']],
+  b:[['Insula','Makes rising body activation felt as body signals, such as tension or warmth. The motor system and the hypothalamus/brainstem produce the visible fidget and the autonomic changes.','p'],
+     ['Reply selection','When asked a question, the prefrontal cortex and the left inferior frontal gyrus put together the quickest suitable answer and speak it.','s'],
+     ['What a quick answer shows','A fast, ordinary answer fits several inner states, including a sincere one. Brain activity can’t tell them apart.','i']],
+  a:'Triggered by an outside question. A quick, ordinary answer is consistent with many inner states, not just one.',
+  x:'Body activation is the body’s general state of readiness: faster heartbeat, tighter muscles, readiness to act. It is the same whether the cause is excitement, nerves, embarrassment or a loud room. If it is still high, the insula turns it into felt sensations: tension, warmth, an urge to move. The body is primed to act, but no action has been chosen, so the motor system lets some of it out as a fidget, and self-touch like turning a ring or touching her hair helps bring body activation down. What her body wants is to return to baseline. A fidget shows that her body activation has outrun her actions. It does not show which way the body activation points. When her husband asks a neutral question, the prefrontal cortex and the language areas of the left frontal lobe put together the quickest suitable answer, and she says it. Neither brain activity nor a fidget shows whether that answer is the whole picture or simply the truth as she has it.'}
+]};
+
+const PRO={name:'Profile version',t0:-.8,t1:4.8,first:0,offs:[[-.8,0],[4.02,4.8]],ticks:[[-.8,'Before'],[0,'0 s'],[1,'1 s',1],[2,'2 s'],[3,'3 s',1],[4,'4 s'],[4.8,'Later']],S:[
+ {t:'Anticipation and preparation',w:[-.8,-.04],when:'Hours or days before',r:['pf','hc','vt','na'],p:[['hc','vt'],['vt','na'],['na','pf']],
+  b:[['Anticipatory dopamine','With experience, dopamine neurons move their firing from the reward itself to the cues that predict it. The largest signal often comes in the run-up. This "wanting" system is separate from the "liking" system (Schultz; Berridge).','s'],
+     ['Memory replay','The hippocampus replays past encounters and imagines future ones, which keeps the anticipation going.','s'],
+     ['Limerent anticipation','Tennov describes rehearsal, imagined scenes and extra preparation before seeing the limerent object. That comes from interviews, not measurement.','p'],
+     ['Preparation aimed at specific people','Linking particular preparation to particular expected people is the husband’s observation of a pattern. A fit, not a finding.','i']],
+  a:'The strongest reward signal often comes before the encounter, not during it.',
+  x:'When she knows someone who ranks high for her will be there, the reward system starts working before she arrives. Dopamine responds most strongly to the expectation of reward, and the peak often comes in the hours before. The hippocampus replays past encounters and runs imagined ones, which keeps the expectation alive. The prefrontal cortex turns that into planning: what to wear, how she will look, when to arrive. Effortful preparation for an expected encounter is what anticipatory reward looks like from the outside. Whether a given outfit or effort is meant for a particular person cannot be read from outside. That link is the husband’s observation.'},
+ {t:'Primed scan',w:[0,.15],r:['sc','pf','am'],p:[['eye','sc'],['pf','sc'],['sc','am']],
+  b:[['Primed search','When people are expecting a particular target, they find it faster. Frontal areas (including the frontal eye fields) bias the superior colliculus toward the expected features.','s'],
+     ['Novelty sweep','Unfamiliar faces are still flagged the same way as in the general model.','s']],
+  a:'A primed search: she finds what she was expecting to find faster.',
+  x:'If she is expecting someone in particular, the first scan is a search, not just a sweep for whatever stands out. Frontal areas tilt the superior colliculus toward the features she is primed for, so a familiar face or build is found faster. This is ordinary attentional priming, the same thing that lets a parent pick out their own child in a crowd. Unfamiliar groups are still flagged by the normal novelty sweep.'},
+ {t:'Reward under uncertainty',w:[.1,.6],r:['vt','na','hc'],p:[['sc','vt'],['vt','na'],['hc','vt']],
+  b:[['Learned cue','Seeing a person who has been linked with reward in the past triggers dopamine release on its own.','s'],
+     ['Uncertainty','Sustained dopamine activity is highest when a reward is uncertain, around a 50/50 chance (Fiorillo, Tobler and Schultz, 2003). Occasional, unpredictable signals keep the system most engaged.','s'],
+     ['Limerence as uncertainty-driven','Tennov and later writers describe limerence intensifying with uncertainty and fading with either clear rejection or full availability. This fits the dopamine findings but has not been tested directly.','p']],
+  a:'Uncertainty, not availability, keeps the signal high.',
+  x:'The reward response here is larger than in the general model, for two reasons. Someone who already ranks high is a learned reward cue, so simply seeing them sets off a strong dopamine burst. And limerence runs on uncertainty: dopamine neurons stay most active when a reward might or might not come. Someone who gives occasional, unpredictable signs of interest keeps the system near its maximum. Strangers get the ordinary novelty burst, which a limerent disposition may hold onto longer than usual.'},
+ {t:'The attachment bind',w:[.2,1.5],r:['ac','am','vt','na'],p:[['am','ac'],['ac','na'],['ac','am']],
+  b:[['Deactivation','People with an avoidant pattern turn attention away from attachment cues and suppress attachment-related thoughts. Attention and memory studies document this (Mikulincer and Shaver; Fraley and Shaver).','s'],
+     ['Rejection sensitivity','Anxious attachment and borderline traits go with stronger responses to social exclusion. Imaging studies point to the ACC and amygdala, but the findings are mixed.','p'],
+     ['Distance as safety','Clinical writing on avoidant attachment describes idealizing distant or unavailable people while pulling back from the actual partner. Direct research is limited.','p'],
+     ['The bind applied to her','Both alarms active together, with a distant person as the one safe target, is a fit, not a finding.','i']],
+  a:'Toward him reads as pressure, away from him reads as loss. The stranger is neither.',
+  x:'Here the partner signal works differently from the general model. With an avoidant pattern, closeness from a partner tends to trigger deactivation: attention moves away from attachment cues, and approaches can register as pressure. So her husband turning toward her may not deliver the reward the general model assumes, and it may even push her attention outward. Abandonment sensitivity makes the opposite move fail too. If he pulls back, the anterior cingulate and amygdala can respond strongly, as they do to social exclusion. The person across the room sets off neither alarm: close enough to be rewarding, far enough away to ask for nothing.'},
+ {t:'Absorption: the “trance”',w:[.5,3],r:['hc','pf','na'],p:[['hc','pf'],['na','pf']],
+  b:[['Absorption and daydreaming','Imagining and daydreaming run on the default mode network: the inner frontal lobe, the back of the cingulate and the hippocampus. Attention turns inward and responsiveness to the surroundings drops.','s'],
+     ['Suppression under load','Avoidant people suppress attachment-related thoughts effectively, but the suppression breaks down under mental load (Mikulincer, Dolev and Shaver, 2004).','s'],
+     ['The trance as limerent reverie','This fits, but it cannot be confirmed from outside. It could also be zoning out, fatigue or anxiety.','i'],
+     ['Two tracks','A psychological framework, as in the general model.','i']],
+  a:'Attention turns inward. From outside you can see that it is locked, not what it is locked on.',
+  x:'The “trance” fits sustained absorption. Imagining and daydreaming run on the default mode network, which includes the inner frontal lobe and the hippocampus. When it takes over, attention to the room drops while the reward signal keeps the inner scene going. In your framework, compartmentalization is how the home track keeps running her outward behavior in the meantime. Attachment research adds one detail: avoidant people are good at keeping attachment-related thoughts out of awareness, and that suppression slips when they are tired, drinking or under mental load.'},
+ {t:'Leakage and the reply',w:[2.5,4],ev:1,r:['in','pf','ac'],p:[['in','pf'],['ac','pf'],['pf','eye']],
+  b:[['Insula and body activation','The same as in the general model: body activation is felt as tension, and the motor system lets some of it out.','p'],
+     ['Question as intrusion','For an avoidant pattern, a question about her inner state can register as intrusion, which strengthens deactivation.','p'],
+     ['Closing the topic','The quickest answer is the one that ends the topic. That doesn’t require lying. It can be a reflexive shutdown of something she isn’t looking at herself.','i']],
+  a:'The question can register as intrusion. The quickest answer is the one that ends it.',
+  x:'Body activation leaks the same way as in the general model. What differs is how the question lands. For an avoidant pattern, a question about where her attention went can register as intrusion, and the system answers intrusion by closing up. The fastest answer is the one that ends the topic. That doesn’t have to be a lie. It can be a reflexive shutdown of something she hasn’t looked at herself, the truth as she has it in that moment.'},
+ {t:'Later: a direct conversation and denial',w:[4.05,4.8],when:'Later, when asked directly',ev:1,r:['am','pf','ac'],p:[['am','ac'],['ac','pf'],['pf','eye']],
+  b:[['Suppressing awareness','People can push unwanted thoughts out of awareness. Avoidant people do this especially for attachment-related content.','s'],
+     ['Shame and defense','Shame tends to produce denial, withdrawal and counterattack, more than guilt does (Tangney).','s'],
+     ['Deliberate vs. sincere denial','Observation cannot tell them apart, and neither can brain activity outside a lab.','i']],
+  a:'Denial fits concealment, low insight and shame equally well. The map cannot tell them apart.',
+  x:'When the pattern is raised directly, flat denial fits several different inner states, and from the outside they look the same. It can be deliberate concealment. It can be low insight: avoidant deactivation and shame can keep the pattern out of her own awareness, so the denial is sincere. Or she may be partly aware, with shame blocking the admission. From her side, being told what is happening inside her head can feel like an accusation to defend against, and that strengthens denial in every one of these cases. For the husband, having clear observations flatly denied is disorienting, and that experience is real. Whether the denial is deliberate is the one thing this map cannot show.'}
+]};
+
+GEN.S.forEach((s,i)=>s.o=["Light hits the retina, and a fast branch goes straight to the superior colliculus, a midbrain relay that steers the eyes. Within about 50–100 ms it flags faces, movement and anything out of place, and a rough copy reaches the amygdala by way of the thalamus. All of this comes before conscious recognition, which takes about 170 ms.", "The superior colliculus and hippocampus both signal “new” to the VTA. Its dopamine neurons fire a short burst into the nucleus accumbens, which sharpens attention and marks the group as worth a second look. The burst means “notice this,” not “I want this,” and it fades within about a second unless something keeps it going.", "The amygdala tags the group as personally relevant, not dangerous. The anterior cingulate compares what is happening with what she expected, including how the people she came with are acting, and sends that comparison on to the reward system. Dopamine responds to the gap: more attention from her partner than expected is a small reward, and less is a small dip.", "Being watched triggers small, automatic adjustments in posture and in which way she faces. The prefrontal cortex holds her goals for the evening and holds back responses that don’t fit them, while the inner (medial) prefrontal cortex tracks how she is coming across. The two-track idea describes how this feels. What the brain shows is goals being held and responses being suppressed, not two sealed models.", "If body activation stays high, norepinephrine keeps the body primed: faster heartbeat, tighter muscles. The insula makes that felt, and the motor system lets some of it out as a fidget, which also helps calm her. When she is asked a question, the frontal language areas put together the quickest suitable answer. Neither the fidget nor the answer shows what she was thinking."][i]);PRO.S.forEach((s,i)=>s.o=["When she expects to see someone she values, dopamine firing shifts from the reward itself to the cues that predict it, so the strongest signal comes in the run-up. The hippocampus replays past encounters and imagines new ones. The prefrontal cortex turns that anticipation into planning: clothes, appearance, timing.", "Because she is expecting someone, frontal areas bias the superior colliculus toward the features she is primed for, so her search finds them faster. It is the same mechanism that lets a parent spot their own child in a crowd. Unfamiliar faces are still flagged by the ordinary novelty sweep.", "Someone linked with past reward is a learned cue: seeing them triggers dopamine on its own. Dopamine stays most active when a reward is uncertain, around a 50/50 chance, so occasional, unpredictable signs of interest keep the system near its peak. That uncertainty is what limerence feeds on.", "With an avoidant pattern, closeness from a partner triggers deactivation: attention turns away from attachment cues, so his approach can register as pressure. Abandonment sensitivity means his pulling away registers strongly too, in the anterior cingulate and amygdala. The person at a distance sets off neither alarm.", "Daydreaming runs on the default mode network, which includes the inner prefrontal cortex and the hippocampus. Attention to the room drops while the reward signal keeps an inner scene going. Avoidant people are good at suppressing attachment-related thoughts, but that suppression slips with fatigue, alcohol or mental load.", "Body activation leaks out the same way as in the general model. For an avoidant system, a question about her inner state can register as intrusion, which strengthens the urge to shut down. The fastest answer is the one that closes the topic, whether deliberately or by reflex.", "Denial fits three different states: deliberate concealment, low insight (shutting down and shame keep the pattern out of her own awareness) or partial awareness that shame keeps from being admitted. Being told what is going on in her head lands as an accusation, which strengthens denial in each case. Neither observation nor brain activity can tell these apart."][i]);
+const mk=(name,hash,note,S)=>({name,hash,note,t0:0,t1:S.length,first:1,offs:[],ticks:[[0,'Start'],[S.length,'End']],S:S.map((s,i)=>({...s,w:[i,i+1]}))});
+const SA=mk('Example A: waiting','waiting','An example built from two evenings at the same recurring event. On the first evening, the person she was watching for arrived. On the second, he didn’t. What she did is as observed. What was going on inside her is inferred and tagged that way. The stages are in order, not to scale.',[
+ {who:'Her brain',t:'Before the event',when:'On the way, choosing a seat',r:['pf','hc','vt','na'],p:[['hc','vt'],['vt','na'],['na','pf']],
+  b:[['Anticipatory dopamine','Dopamine shifts its firing to the cues that predict a reward, so the run-up carries a strong signal.','s'],['Planning around a cue','The prefrontal cortex turns an expected encounter into practical plans.','s'],['Seat chosen for the entrance','An observer’s read. She has never said why she sat there.','i']],
+  a:'The evening is arranged around a possible arrival before it starts.',
+  x:'On the way there she brings him up, unprompted. At the venue she picks a seat with a clear line to the entrance. In the model, anticipation is already running. The hippocampus keeps him in mind, dopamine responds to the expected encounter, and the prefrontal cortex turns that into plans, down to where to sit.',
+  o:'The hippocampus keeps him in mind and replays past encounters. The VTA and nucleus accumbens respond to the expected encounter: anticipation, before anything has happened. The prefrontal cortex turns it into plans, down to choosing a seat with a clear line to the entrance.'},
+ {who:'Her brain',t:'Watching the entrance',when:'Early on',r:['sc','pf','am','in'],p:[['eye','sc'],['pf','sc'],['in','pf']],
+  b:[['Primed search','When people expect a specific target, frontal areas keep steering the eyes back to where it would appear.','s'],['Hands','Fidgeting and self-touch go up with body activation. They release some of it and calm the body.','s'],['Unusually anxious','An observer’s comparison with her usual behavior.','i']],
+  a:'Her attention keeps returning to the entrance on a rhythm, and her hands carry the body activation.',
+  x:'Her head turns to the entrance, comes back, and turns again, in a steady rhythm. Frontal areas keep the superior colliculus on the one place he could appear, so her eyes keep going back to it. Her hands pick and wring. In the model, that is body activation with nowhere to go. The body is primed to act, nothing can happen until he arrives, and the motor system lets the activation out through the hands, which also soothes.',
+  o:'The prefrontal cortex holds the goal and keeps steering the superior colliculus, which aims the eyes, back to the entrance every few seconds. The amygdala flags each movement there as relevant. The insula registers rising tension in her body, and the motor system lets it out through her hands. The picking and wringing also soothe.'},
+ {who:'Her brain',t:'Will he come?',when:'The open question',r:['vt','na','ac'],p:[['ac','na'],['vt','na']],
+  b:[['Uncertainty maximizes dopamine','Sustained dopamine activity is highest when a reward is about 50/50 (Fiorillo, Tobler and Schultz, 2003).','s'],['The first evening as the contrast','When he arrived on the first evening, the scanning stopped and her face brightened. Answering the question ended the state.','i']],
+  a:'Not knowing whether he will come keeps the state running.',
+  x:'Each look checks an open question. Dopamine stays most active when a reward might or might not come, and “he might come” keeps it there. The first evening shows the other outcome. When he walked in, the scanning stopped and her face brightened. The question had an answer, and the state ended.',
+  o:'The VTA and nucleus accumbens stay most active when a reward is uncertain, and “he might come” keeps them there. The anterior cingulate keeps updating the odds. On the first evening, when he walked in, the scanning stopped and her face brightened. The question had an answer, so the state ended.'},
+ {who:'Her brain',t:'The daze, and “I’m here”',when:'Absorption',r:['hc','pf','na'],p:[['hc','pf'],['na','pf']],
+  b:[['Absorption','During daydreaming the default mode network runs an inner scene, and responsiveness to the surroundings drops.','s'],['Inattentional deafness','Under heavy attentional load, people can fail to hear sounds right next to them (Macdonald and Lavie, 2011).','s'],['Not a verdict on the speaker','In this state, other people nearby can be filtered out too.','i']],
+  a:'Two words from inches away don’t get through.',
+  x:'Her face goes blank and her eyes glaze. An inner scene keeps running while her attention stays locked on the entrance. Her husband says “I’m here” from inches away, and nothing changes. Under heavy attentional load, people can fail to hear sounds right beside them. That fits two words not landing.',
+  o:'The default mode network, including the hippocampus and the inner prefrontal cortex, runs an inner scene, and the nucleus accumbens keeps it rewarding. Attention to the room drops so far that sounds can go unprocessed: her husband says “I’m here” from inches away and nothing changes. This is called inattentional deafness. It isn’t a judgment of the person speaking.'},
+ {who:'Her brain',t:'His name',when:'“He isn’t coming”',r:['vt','na','ac','in'],p:[['ac','na'],['in','pf']],
+  b:[['Expected reward removed','When an expected reward is ruled out, the dopamine signal falls below baseline (Schultz).','s'],['It ended twice','His arrival on the first evening and his name on the second both ended the uncertainty. That fits the uncertainty account.','i'],['What she felt','Not visible from outside.','i']],
+  a:'Either answer ends the state. On the first evening it was yes, and on the second it was no.',
+  x:'Her husband says he isn’t coming, then says his name out loud. Her hands stop at once, her face goes blank, and she is flat and quiet for the rest of the event. In the model, the name ends the uncertainty as completely as his arrival did on the first evening, just in the other direction. With no reward left to expect, the signal falls, the body activation drains, and the hands have nothing to carry.',
+  o:'Hearing his name ends the uncertainty. The VTA and nucleus accumbens drop below baseline because there is no reward left to expect. The anterior cingulate registers the outcome. The insula and the body’s activation system power down, so her hands stop at once. Her face goes blank, and she stays flat for the rest of the event.'}
+]);
+const SC=mk('Example B: the no-show','banquet','An example built from one evening. After weeks of preparation, the person she expected never came, and a man at their table they had never met became the focus of her evening. What she did is as observed. What was going on inside her is inferred and tagged that way. The stages are in order, not to scale.',[
+ {who:'Her brain',t:'Weeks of runway',when:'Weeks before',r:['pf','hc','vt','na'],p:[['hc','vt'],['vt','na'],['na','pf']],
+  b:[['Anticipatory “wanting”','The strongest reward signal often comes in the run-up, not at the event (Schultz; Berridge).','s'],['Preparation for one person','An observer’s read, not something she has said.','i']],
+  a:'The evening is prepared for weeks.',
+  x:'Weeks ahead, unusual effort goes into how she will look that night: what to wear, shoes, hair. In the model, this is anticipatory reward turned into planning. The strongest signal comes before the encounter, and the prefrontal cortex organizes the preparation.',
+  o:'The hippocampus imagines the evening ahead. The VTA and nucleus accumbens fire in anticipation, often more strongly than they will at the event itself. The prefrontal cortex organizes the preparation: weeks of unusual effort on what to wear and how she will look.'},
+ {who:'Her brain',t:'He doesn’t come',when:'Expectation fails',r:['vt','na','ac'],p:[['ac','na'],['vt','na']],
+  b:[['Negative prediction error','When an expected reward doesn’t arrive, dopamine neurons drop below baseline at the moment it was due (Schultz).','s'],['Frustration effect','Missing an expected reward raises body activation and drive in the short term (Amsel).','s']],
+  a:'The missing reward registers as a dip, and her drive goes up, not down.',
+  x:'The man she prepared for never comes. Dopamine dips below baseline, the brain’s signal that an expected reward failed to arrive, and the anterior cingulate registers the error. The dip doesn’t calm things down. Frustration raises body activation and drive, so the system is primed, deflated and searching.',
+  o:'The expected man never comes. Dopamine neurons in the VTA drop below baseline at the moment the reward was due: the brain’s “expected reward missing” signal. The anterior cingulate registers the error. The dip doesn’t calm things. Frustration raises body activation and drive, leaving the system primed and searching.'},
+ {who:'Her brain',t:'A man at their table',when:'Sitting down',r:['sc','vt','na','am'],p:[['eye','sc'],['sc','vt'],['vt','na']],
+  b:[['Social reward','Confidence and attention are strong social reward cues.','s'],['Excitation transfer','Body activation left over from one source can attach to whatever comes next (Zillmann). The best-known study has mixed replications.','p'],['Stand-in','A possible read, not an established one.','i']],
+  a:'Leftover activation finds a target close at hand.',
+  x:'A man at their table they had never met. He isn’t especially imposing, but he is confident and socially on, working the table. To a primed, frustrated reward system, confidence and attention are strong social cues, and body activation left over from weeks of anticipation can attach to him.',
+  o:'The superior colliculus and amygdala flag a new man at the table: confident and socially on, working the room. The VTA and nucleus accumbens read confidence and attention as reward cues, and body activation left over from weeks of anticipation can attach to him.'},
+ {who:'Her brain',t:'Two people find each other',when:'Through dinner',r:['vt','na','pf'],p:[['vt','na'],['na','pf']],
+  b:[['Returned gaze','Eye contact returned by another person engages the ventral striatum (Kampe and colleagues, 2001).','s'],['Intermittent reinforcement','Rewards that come unpredictably keep behavior going most strongly.','s'],['Lit up','Animation, laughter and fidgeting are visible signs of the approach system engaging.','s'],['What it meant to her','Not knowable from outside.','i']],
+  a:'Each returned glance rewards the next one.',
+  x:'She listens, smiles, laughs at his stories, learns his name and uses it, and asks about his family. Then the glances start, and his come back. Returned eye contact is itself rewarding, and each returned glance makes the next one more likely. She is fidgety, animated and lit up, with her husband seated beside her.',
+  o:'Each laugh he gets and each returned glance is a small reward, since returned eye contact activates the nucleus accumbens. Rewards that arrive unpredictably are the most reinforcing, so the VTA and accumbens keep the behavior going. The prefrontal brakes loosen. She learns his name, uses it, and lights up, with her husband beside her.'},
+ {who:'Her brain',t:'The trance at the end',when:'Lingering',r:['hc','pf','na'],p:[['hc','pf'],['na','pf']],
+  b:[['Value-driven attention','Places linked with a recent reward keep capturing attention (Anderson).','s'],['Absorption','The default mode network can keep an inner scene running while the room fades.','s'],['What the scene was','Not knowable from outside. There is more than one plausible read.','i']],
+  a:'She’s close enough to touch and completely gone.',
+  x:'The event ends. He moves off to the side, his back to them. She stands beside her husband and stares in his direction for several minutes, eyes glazed and face emptied out, the room and the goodbyes gone. Places tied to a recent reward keep pulling attention, and an inner scene can keep running.',
+  o:'His back is turned, but the place the reward came from keeps pulling her attention. The hippocampus replays the evening and the default mode network runs an inner scene, while the prefrontal cortex stops tracking the room: the goodbyes, the people nearby, her husband. The nucleus accumbens keeps the scene rewarding. What the scene was, no one outside can know.'},
+ {who:'Her brain',t:'“Let’s go.” “Ok.”',when:'Leaving',r:['pf','ac'],p:[['ac','pf']],
+  b:[['Breaking absorption','An outside cue can end absorption, and attention switches to the next task.','s'],['Compartments','A framework for the quick return to ordinary life, not a measurement.','i'],['What the ease of “ok” means','Unknown.','i']],
+  a:'She leaves the state without resistance, and ordinary life resumes.',
+  x:'Her husband says let’s go. She says ok right away and comes with him, then asks for a photo of the two of them. In the model, an outside cue breaks the absorption and she switches to the next task without resistance. The quick return to ordinary life fits the idea of compartments.',
+  o:'“Let’s go” is an outside cue. The anterior cingulate flags it and the prefrontal cortex switches tasks: she says ok at once and leaves without resistance. On the way out she asks for a photo of the two of them, a quick return to ordinary life. What the ease of that ok means is unknown.'},
+ {who:'Her brain',t:'Flat',when:'The rest of the night',r:['vt','na','ac'],p:[['vt','na'],['ac','na']],
+  b:[['After the reward is gone','When the reward ends and the expected one never came, the signal sits below baseline.','s'],['The same drop on other nights','Observed after other evenings like this one.','i']],
+  a:'Flatness is what is left when the reward is gone.',
+  x:'She is flat the rest of the night, with none of the small repairs that usually come. In the model, weeks of anticipation ended with the expected person never arriving, the substitute reward is gone too, and the signal sits below baseline.',
+  o:'With the evening over, the VTA and nucleus accumbens sit below baseline. Weeks of anticipation ended with no arrival, and the substitute reward is gone too. The anterior cingulate tracks the shortfall. It shows as flatness: no reaching, no small repairs.'}
+]);
+const MODELS={general:GEN,profile:PRO,waiting:SA,banquet:SC,noshow:SC};GEN.hash='general';PRO.hash='profile';
+PRO.note=document.getElementById('mnote').textContent;
+PRO.S[2].o="Seeing someone linked with past reward makes VTA neurons fire on their own, as a learned cue. The VTA and nucleus accumbens stay most active when a reward is uncertain, around a 50/50 chance, so occasional, unpredictable signs of interest keep them near their peak. The hippocampus supplies the history that makes the cue. That uncertainty is what limerence feeds on.";PRO.S[5].o="The insula registers body activation as tension, and the motor system lets some of it out as fidgeting. A question about her inner state reaches the anterior cingulate as intrusion, which in an avoidant pattern strengthens the urge to shut down. The prefrontal cortex produces the fastest answer that ends the topic. That doesn’t require lying. It can be the truth as she has it.";PRO.S[6].o="The amygdala registers the conversation as a threat, and the anterior cingulate flags the conflict. The prefrontal cortex moves to defend. Denial fits three states: deliberate concealment, low insight, or partial awareness that shame won’t let her admit. Being told what is in her head lands as an accusation, which strengthens denial in each case. Neither observation nor brain activity can tell these apart.";
+PRO.S.splice(3,1,
+ {t:'The avoidant brake',w:[.2,.9],r:['pf','am','ac'],f:['vt','na'],p:[['pf','am','inh'],['pf','ac','inh']],
+  b:[['Prefrontal damping','More avoidant people show less anterior cingulate and insula activity during social rejection (DeWall and colleagues, 2012), and they suppress attachment-related thoughts well (Fraley and Shaver, 1997).','s'],
+     ['Weaker reward from closeness','Avoidance goes with smaller ventral striatum responses to positive social signals (Vrtička and colleagues, 2008).','s'],
+     ['Calm surface, activated body','Avoidant adults can report feeling calm while their skin conductance rises (Dozier and Kobak, 1992).','s'],
+     ['Applied to her','Her pattern as the husband reads it. A fit, not a finding.','i']],
+  a:'Closeness gets turned down, and his warmth pays out little.',
+  x:'When her husband moves closer, emotionally or physically, the closeness still reaches the amygdala and anterior cingulate. In an avoidant pattern, the prefrontal cortex, mainly its outer parts, damps that response before it builds. The dashed lines show the damping. The reward system responds only weakly to his warmth, shown faint, so closeness pays out little. On the surface she looks calm, though her body can still be activated underneath. Turning her attention outward, toward someone who asks nothing of her, is one way the system keeps its distance.',
+  o:'Closeness from her husband reaches the amygdala and anterior cingulate. The prefrontal cortex damps the response before it builds (dashed lines). The VTA and nucleus accumbens respond only weakly to his warmth (faint), so closeness pays out little. On the surface she looks calm, while her body underneath can still be activated.'},
+ {t:'The abandonment alarm',w:[.8,1.5],r:['am','ac','in'],p:[['am','ac'],['in','ac'],['ac','am']],
+  b:[['Rejection sensitivity','Anxious attachment goes with stronger anterior cingulate and insula responses to social exclusion (DeWall and colleagues, 2012). Findings for borderline traits point the same way but are mixed.','p'],
+     ['Both systems in one person','Described in attachment research as fearful-avoidant (Bartholomew).','p'],
+     ['Applied to her','A fit, not a finding.','i']],
+  a:'Moving toward her reads as pressure, and moving away reads as loss. The stranger is neither.',
+  x:'If he pulls back instead, the other system fires. With abandonment sensitivity, distance or withdrawal from a partner registers strongly. The amygdala flags the threat, the anterior cingulate registers it as social pain, and the insula makes it felt in the body. This alarm amplifies instead of damping, so the response is bigger than what set it off. Together the two systems make a bind: moving toward her sets off the brake, and moving away sets off the alarm. A man across the room sets off neither.',
+  o:'If he pulls back, the other system fires. The amygdala flags the threat, the anterior cingulate registers it as social pain, and the insula makes it felt in the body. This alarm amplifies instead of damping. Moving toward her sets off the brake, and moving away sets off the alarm. A man across the room sets off neither.'});
+const tagName={s:'Supported',p:'Simplified',i:'Interpretive'};
+const svg=document.getElementById('brain'),wins=document.getElementById('wins'),ticks=document.getElementById('ticks'),head=document.getElementById('head'),clock=document.getElementById('clock'),card=document.getElementById('card'),playB=document.getElementById('play'),sb=document.getElementById('stepBtns');
+const curve=(a,b)=>{const[x1,y1]=cen[a],[x2,y2]=cen[b],mx=(x1+x2)/2,my=(y1+y2)/2-Math.min(60,Math.abs(x2-x1)*.25)-12;return`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`};
+const BASE=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker><marker id="bar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M5 0V10" stroke="var(--mute)" stroke-width="3"/></marker>
+<radialGradient id="tg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="var(--tissue)"/><stop offset="1" stop-color="var(--tissue2)"/></radialGradient></defs>
+<path d="M110 270 C80 170 150 80 280 62 C410 45 560 70 640 150 C700 210 700 290 650 330 C620 350 590 352 560 345 C520 340 500 360 480 380 C450 400 400 400 360 392 C300 400 230 380 180 350 C140 330 118 305 110 270Z" fill="url(#tg)" stroke="var(--tissue2)" stroke-width="2"/>
+<path d="M240 232 C290 190 420 180 520 220 C540 232 532 248 512 244 C430 214 310 220 262 254 C246 262 232 246 240 232Z" fill="var(--tissue2)" opacity=".8"/>
+<path d="M425 350 C430 300 500 282 528 300 C536 320 520 350 512 380 C508 420 508 460 505 500 L468 500 C474 450 465 405 445 390 C430 380 422 365 425 350Z" fill="var(--tissue2)"/>
+<text class="lab" x="520" y="490" style="fill:var(--mute);font-size:11px">brainstem</text>
+<path d="M560 350 C600 340 660 350 680 390 C690 425 650 445 600 440 C565 436 540 410 545 380Z" fill="var(--tissue2)" opacity=".9"/>
+<text class="lab" x="610" y="472" style="fill:var(--mute)">Cerebellum</text>
+<text class="lab" x="300" y="245" style="fill:var(--mute);font-size:11px">corpus callosum</text>
+<g transform="translate(52 238)"><ellipse rx="22" ry="14" fill="var(--plate)" stroke="var(--mute)" stroke-width="2"/><circle r="7" fill="var(--mute)"/></g>
+<text class="lab" x="24" y="275" style="fill:var(--mute)">Visual input</text>
+<text class="lab" x="118" y="108" style="fill:var(--mute)">Front</text>
+${Object.entries(R).map(([k,r])=>`<g class="rg dim" id="r_${k}" style="color:var(${r.c})"><path d="${r.d}" fill="var(${r.c})" fill-opacity=".85" stroke="var(${r.c})" stroke-width="2" ${r.dash?'stroke-dasharray="6 4" fill-opacity=".45"':''}/><text class="lab" x="${r.lx}" y="${r.ly}">${r.n}</text></g>`).join('')}`;
+const bullets=s=>`<ul>${s.b.map(([h,t,g])=>`<li><b>${h}.</b> ${t} <span class="tag ${g}">${tagName[g]}</span></li>`).join('')}</ul>`;
+const when=s=>(s.when||`${s.w[0].toFixed(2)}–${s.w[1].toFixed(1)} s`)+(s.ev?' (event-triggered)':'');
+const regs=s=>s.r.map(k=>`<span style="margin-right:10px;font-size:14px;white-space:nowrap"><span class="sw" style="background:var(${R[k].c})"></span>${R[k].n}</span>`).join('')+(s.f||[]).map(k=>`<span style="margin-right:10px;font-size:14px;white-space:nowrap;opacity:.6"><span class="sw" style="background:var(${R[k].c})"></span>${R[k].n} (weak)</span>`).join('');
+const nm=k=>k==='eye'?'speech output':R[k].n;
+let M=GEN,S=M.S,k=0,p=0,phase='draw',held=0,shown=-1,last=null,run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DRAW=3.5,HOLD=()=>Math.max(11,(S[k].o||S[k].a).split(' ').length*.32+4.5)*(M.hash==='waiting'?1.25:1);
+const ov=document.getElementById('ov'),ovh=document.getElementById('ovh'),ovt=document.getElementById('ovt'),ovb=document.getElementById('ovb');
+const go=(i,pause)=>{k=(i+S.length)%S.length;held=0;if(pause){run=false;playB.textContent='Play'}if(run){p=0;phase='draw'}else{p=1;phase='hold'}render()};
+const pct=v=>(v-M.t0)/(M.t1-M.t0)*100;
+const build=()=>{
+ S=M.S;shown=-1;
+ let paths='';S.forEach((s,i)=>s.p.forEach(([a,b,kd],j)=>{paths+=`<path class="pw${kd?' inh':''}" id="p${i}_${j}" d="${curve(a,b)}" stroke="${a==='eye'?'var(--mute)':'var('+R[a].c+')'}" marker-end="url(${kd?'#bar':'#ah'})"/>`}));
+ svg.innerHTML=BASE+paths+S.map((s,i)=>{const[x,y]=cen[s.r[0]];return`<g id="n${i}" opacity="0"><circle cx="${x+30}" cy="${y-28}" r="13" fill="var(--ink)"/><text x="${x+30}" y="${y-23.5}" text-anchor="middle" style="font:600 13px 'IBM Plex Sans';fill:var(--bg)">${i+M.first}</text></g>`}).join('');
+ svg.querySelectorAll('.pw:not(.inh)').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.dataset.L=L});
+ wins.innerHTML=M.offs.map(([a,b])=>`<div class="off" style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"></div>`).join('')+S.map((s,i)=>`<div class="win" style="left:${pct(s.w[0])}%;width:${pct(s.w[1])-pct(s.w[0])}%;top:${2+i*5}px;background:var(${R[s.r[0]].c})"></div>`).join('');
+ ticks.innerHTML=M.ticks.map(([v,l,minor])=>`<span${minor?' class="minor"':''} style="left:${pct(v)}%">${l}</span>`).join('');
+ sb.innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="Jump to stage ${i+M.first}: ${s.t}" aria-pressed="false">${i+M.first}</button>`).join('');
+ document.getElementById('lgh').textContent='Step-by-step legend: '+M.name.toLowerCase();
+ document.getElementById('legend').innerHTML=S.map((s,i)=>`<div class="lg"><div class="n">${i+M.first}</div><div>${s.who?`<span class="who">${s.who}</span>`:''}<h4>${s.t}</h4><p class="mute" style="font-size:14px">${when(s)}</p><p>${regs(s)}</p><p>${s.x}</p><p class="mute">${s.a}</p></div><div>${bullets(s)}</div></div>`).join('');
+ document.getElementById('specList').innerHTML=S.map((s,i)=>`<li><b>Frame group ${i+M.first}, ${when(s)}: ${s.t}.</b> Light up ${s.r.map(k=>R[k].n).join(', ')}. Draw ${s.p.map(([a,b,kd])=>`${a==='eye'?'eye':R[a].n} ${kd?'⊣ (damps)':'→'} ${nm(b)}`).join(', ')}. Caption: “${s.a}”</li>`).join('');
+ const mn=document.getElementById('mnote');mn.hidden=!M.note;mn.textContent=M.note||'';
+ document.querySelectorAll('.chooser button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===M.hash));
+ go(0);
+};
+const showCard=i=>{if(i===shown)return;shown=i;const s=S[i];card.innerHTML=`${s.who?`<span class="who">${s.who}</span>`:''}<span class="num">${M.name} · Stage ${i+M.first} of ${S.length-1+M.first} · ${when(s)}</span><h3>${s.t}</h3><p style="margin:0;font-size:15px;line-height:1.55">${s.x}</p><div>${regs(s)}</div>${bullets(s)}<p class="mute" style="margin:auto 0 0;font-size:15px"><b>In plain terms:</b> ${s.a}</p>`;sb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ ovh.textContent=`${s.who?s.who+' · ':''}Stage ${i+M.first} of ${S.length-1+M.first} · ${s.t}`;ovt.textContent=s.o||s.a;ov.classList.remove('fade');void ov.offsetWidth;ov.classList.add('fade')};
+function render(){
+ const s=S[k];
+ S.forEach((st,i)=>{const n=document.getElementById('n'+i);if(n)n.setAttribute('opacity',i===k?1:i<k?.3:0);
+  st.p.forEach((_,j)=>{const el=document.getElementById(`p${i}_${j}`);if(!el)return;const f=i<k?1:i>k?0:Math.max(0,Math.min(1,(p-j*.2)/.6));if(el.classList.contains('inh')){el.style.opacity=f<=0?0:i===k?f:.15;return}el.style.strokeDashoffset=el.dataset.L*(1-f);el.style.opacity=f<=0?0:i===k?1:.15})});
+ Object.keys(R).forEach(r=>{const g=document.getElementById('r_'+r);if(!g)return;const on=s.r.includes(r),hf=!on&&(s.f||[]).includes(r);g.classList.toggle('on',on);g.classList.toggle('half',hf);g.classList.toggle('dim',!on&&!hf)});
+ const t=s.w[0]+(s.w[1]-s.w[0])*Math.min(1,p);
+ head.style.left=Math.max(0,Math.min(100,pct(t)))+'%';
+ clock.textContent=s.when?s.when:Math.min(t,4).toFixed(2)+' s';
+ ovb.style.width=(phase==='hold'&&run?Math.min(1,held/HOLD())*100:0)+'%';
+ showCard(k)}
+const loop=ts=>{if(last!=null&&run){const dt=Math.min(.1,(ts-last)/1000);
+ if(phase==='draw'){p+=dt/DRAW;if(p>=1){p=1;phase='hold';held=0}}
+ else{held+=dt;if(held>=HOLD()){k=(k+1)%S.length;p=0;phase='draw';held=0}}}
+ last=ts;render();requestAnimationFrame(loop)};
+const setModel=m=>{M=m;build();try{history.replaceState(null,'','#'+m.hash)}catch(e){}};
+document.querySelector('.chooser').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setModel(MODELS[b.dataset.m])});
+addEventListener('hashchange',()=>{const m=MODELS[location.hash.slice(1)]||GEN;if(m!==M){M=m;build()}});
+playB.addEventListener('click',()=>{run=!run;playB.textContent=run?'Pause':'Play'});
+document.getElementById('restart').addEventListener('click',()=>{run=true;playB.textContent='Pause';go(0)});
+document.getElementById('prev').addEventListener('click',()=>go(k-1));
+document.getElementById('next').addEventListener('click',()=>go(k+1));
+sb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(+b.dataset.i,true)});
+document.getElementById('bar').addEventListener('click',e=>{const r=wins.getBoundingClientRect();const t=M.t0+Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(M.t1-M.t0);let i=0;S.forEach((s,j)=>{if(s.w[0]<=t)i=j});go(i,true)});
+if(!run)playB.textContent='Play';
+M=MODELS[location.hash.slice(1)]||GEN;build();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
